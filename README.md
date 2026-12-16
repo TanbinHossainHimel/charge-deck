@@ -53,6 +53,8 @@ Charge Deck works in **three layers**:
 | ROG Keris II Ace (mouse)                             | ASUS ROG Omni Receiver           | ✅ tested                   |
 | Razer Barracuda X (2022) headset                     | Razer 2.4 GHz dongle `1532:0550` | ✅ tested                   |
 | Bluetooth devices with a Windows battery value       | Bluetooth                        | ✅ tested (one headset)     |
+| A4Tech FB35CS (HS6209 dongle `09DA:0025`)              | 2.4 GHz dongle                   | ✅ tested (reads %)         |
+| Other HS6209-chip 2.4 GHz mice (Inphic, Acer PopGo, UGREEN, Trust GXT 929, …) | 2.4 GHz dongle | ⚠️ untested — please report |
 | Any HID device with a standard battery usage (06:20 / 85:65) | Any (USB, dongle)       | ⚠️ untested — please report |
 | Xbox / PlayStation / other controllers               | Windows                          | ⚠️ untested — please report |
 | Razer Barracuda X (2022)                             | Razer dongle `1532:0552`         | ⚠️ untested — please report |
@@ -61,9 +63,10 @@ Charge Deck works in **three layers**:
 | Logitech Lightspeed / Bolt / Unifying devices        | Logitech receiver                | ⚠️ untested — please report |
 | A4Tech Bloody wireless mice (SG5 Pro, R73 Pro, …)    | Bloody 2.4 GHz dongle `1956:…`   | ⚠️ untested — please report |
 
-**Not possible today:** A4Tech Fstyler mice such as the FB35C/FB35CS. In Bluetooth mode they work only if
-Windows shows a battery % for them; their 2.4 GHz dongle exposes no battery data (only the LED warns below 25 %).
-Same for most cheap dual-mode mice: if Windows shows no battery, neither can we.
+**Cheap 2.4 GHz mice on the HS6209 chip** (A4Tech FB35C/FB35CS and others, see the table) report a percentage
+through a standard vendor channel. In Bluetooth mode, a mouse shows up only if Windows (or its Bluetooth
+Battery Service) exposes a battery value. If a device shows as "Battery not supported yet", Charge Deck can see it
+but nobody has added its protocol: open an issue with the `charge-deck-probe` output.
 
 **Wanted** (not implemented, we don't guess protocols): SteelSeries, HyperX,
 Corsair, Glorious, Pulsar and others. Want yours? See CONTRIBUTING.md.

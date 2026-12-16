@@ -10,6 +10,7 @@ use std::panic::{catch_unwind, AssertUnwindSafe};
 pub mod asus;
 pub mod ble_battery;
 pub mod bloody;
+pub mod hs6209;
 pub mod bluetooth;
 pub mod controllers;
 pub mod logitech;
@@ -55,6 +56,7 @@ fn readers() -> Vec<Box<dyn Provider>> {
         Box::new(razer_mouse::RazerMouse),
         Box::new(logitech::Logitech),
         Box::new(bloody::Bloody),
+        Box::new(hs6209::Hs6209),
         Box::new(bluetooth::Bluetooth),
         Box::new(ble_battery::BleBattery::default()),
         Box::new(controllers::Controllers::default()),

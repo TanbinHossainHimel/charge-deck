@@ -15,7 +15,12 @@ port of the protocol code in these MIT-licensed projects:
   https://github.com/KhromotozzDevOut/razer-barracuda-battery-tray
   Copyright (c) 2026 ArdorBatteryTray contributors
 
-MIT License (applies to both projects above):
+- **battery-hub** (MIT, Copyright (c) 2026 Battery Hub contributors) — protocol facts for the
+  Bloody provider and the HS6209 provider (`src/providers/hs6209.rs`; those facts were read on
+  real hardware by minghao680/mouse-battery-tray and ksanjeev284/acer-popgo-companion).
+  https://github.com/battery-hub/battery-hub — facts only, no code copied.
+
+MIT License (applies to the projects above):
 
 > Permission is hereby granted, free of charge, to any person obtaining a copy
 > of this software and associated documentation files (the "Software"), to deal
