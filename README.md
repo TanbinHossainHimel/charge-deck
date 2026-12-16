@@ -67,6 +67,8 @@ Charge Deck works in **three layers**:
 | SteelSeries Arctis 1 / 7 / 7+ / Nova 3P, 5, 7, Nova Pro Wireless | USB dongle / base    | ⚠️ untested — please report |
 | HyperX Cloud III Wireless, Cloud Flight S, Cloud Flight 2 Wireless | USB dongle         | ⚠️ untested — please report |
 | Sony INZONE Buds                                     | USB dongle `054C:0EC2`           | ⚠️ untested — please report |
+| Akko / Wobkey (`38EE:0024/000F`), CHERRY XTRFY K63W Pro (`046A:0144`) | 2.4 GHz dongle    | ⚠️ untested — please report |
+| MCHOSE G3 V2 / Dragonfly-type mice (YJX chip: `3837:4245/418C/4042`, `A8A5:2255`, VGN `391D:…`) | 2.4 GHz dongle | ⚠️ untested — please report |
 
 **Cheap 2.4 GHz mice on the HS6209 chip** (A4Tech FB35C/FB35CS and others, see the table) report a percentage
 through a standard vendor channel. In Bluetooth mode, a mouse shows up only if Windows (or its Bluetooth
