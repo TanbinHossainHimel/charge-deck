@@ -29,8 +29,8 @@ VersionInfoDescription={#AppName} setup
 PrivilegesRequired=lowest
 DefaultDirName={autopf}\{#AppName}
 DisableProgramGroupPage=yes
-; Fewer clicks: no "choose a folder" page. /DIR="..." on the command line still works.
-DisableDirPage=yes
+; Show the "choose a folder" page so users can pick where it installs.
+DisableDirPage=no
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0
@@ -41,7 +41,7 @@ UninstallDisplayIcon={app}\{#AppExe}
 WizardStyle=modern
 WizardImageFile=..\assets\wizard-large.bmp
 WizardSmallImageFile=..\assets\wizard-small.bmp
-; Welcome -> License -> Options -> Install -> Finish.
+; Welcome -> License -> Folder -> Options -> Install -> Finish.
 DisableWelcomePage=no
 
 OutputDir=..\dist

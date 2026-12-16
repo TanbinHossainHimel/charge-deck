@@ -222,12 +222,17 @@ pub struct Logitech;
 impl Logitech {
     /// HID++ collections: usage page 0xFF00 usage 1 (short) / 2 (long),
     /// or 0xFF43 usage 0x0202 (direct / Bluetooth LE devices).
+    ///
+    /// A device on a plain USB cable (not a receiver, not 0xFF43) is wired and
+    /// has no battery to report (e.g. G502 HERO), so it is not ours: asking it
+    /// produced bogus percentages.
     fn is_ours(info: &DeviceInfo) -> bool {
         info.vendor_id() == LOGI_VID
-            && matches!(
-                (info.usage_page(), info.usage()),
-                (0xFF00, 1) | (0xFF00, 2) | (0xFF43, 0x0202)
-            )
+            && match (info.usage_page(), info.usage()) {
+                (0xFF43, 0x0202) => true,
+                (0xFF00, 1) | (0xFF00, 2) => Logitech::is_receiver(info),
+                _ => false,
+            }
     }
 
     fn is_receiver(info: &DeviceInfo) -> bool {

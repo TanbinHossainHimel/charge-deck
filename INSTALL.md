@@ -1,13 +1,44 @@
 # Installing Charge Deck
 
-Charge Deck installs like any normal Windows program: **download one file, double-click it, click
-Next a few times.** No admin rights, no driver and no service are needed.
+Charge Deck installs like any normal Windows program: **one command with winget, or download one file,
+double-click it and click Next a few times.** No admin rights, no driver and no service are needed.
 
 **You need:** Windows 10 or 11 (64-bit).
 
 ---
 
-## Option A — Download the installer (recommended)
+## Option A — Install with winget (recommended)
+
+winget is Windows' built-in package manager (included in Windows 10 21H1+ and Windows 11). Open
+**Terminal** or **PowerShell** and run:
+
+```powershell
+winget install AimersLab.ChargeDeck
+```
+
+If asked to accept the source agreements, type `Y`. winget downloads the installer, verifies its
+SHA-256 checksum and installs it silently. There is **no SmartScreen warning** this way. Then start
+**Charge Deck** from the Start menu.
+
+| Task                      | Command                                         |
+|---------------------------|-------------------------------------------------|
+| Install                   | `winget install AimersLab.ChargeDeck`           |
+| Update to the newest      | `winget upgrade AimersLab.ChargeDeck`           |
+| Update everything         | `winget upgrade --all`                          |
+| Uninstall                 | `winget uninstall AimersLab.ChargeDeck`         |
+| Show details              | `winget show AimersLab.ChargeDeck`              |
+| Start with Windows, too   | Tick it in the app's installer wizard (Option B), or add a shortcut to `shell:startup` |
+
+> **`winget` is not recognized?** Install or update **App Installer** from the Microsoft Store, then open a
+> new terminal. New releases can take a day or two to reach winget after they appear on GitHub; if you need
+> one right now, use Option B.
+
+winget installs to the same place as the wizard (`C:\Users\<you>\AppData\Local\Programs\Charge Deck`).
+Everything in *Check that your devices are found* and *Troubleshooting* below applies to both options.
+
+---
+
+## Option B — Download the installer
 
 ### 1. Download
 
@@ -35,26 +66,27 @@ Double-click the file you downloaded.
 |------|---------------------------------------------|---------------------------------------------------------------------------------------------------------------|
 | 1    | **Welcome to the Charge Deck Setup Wizard** | Click **Next**                                                                                                |
 | 2    | **License Agreement** (MIT license)         | Choose *I accept the agreement*, click **Next**                                                               |
-| 3    | **Select Additional Tasks**                 | Optional boxes: *Create a desktop shortcut* and *Start Charge Deck when I sign in to Windows*. Click **Next** |
-| 4    | **Ready to Install**                        | Click **Install** (takes a few seconds)                                                                       |
-| 5    | **Completing the Charge Deck Setup Wizard** | Leave *Launch Charge Deck* ticked, click **Finish**                                                           |
+| 3    | **Select Destination Location**             | Keep the default or click **Browse…** to choose a folder, then **Next**                                       |
+| 4    | **Select Additional Tasks**                 | Optional boxes: *Create a desktop shortcut* and *Start Charge Deck when I sign in to Windows*. Click **Next** |
+| 5    | **Ready to Install**                        | Click **Install** (takes a few seconds)                                                                       |
+| 6    | **Completing the Charge Deck Setup Wizard** | Leave *Launch Charge Deck* ticked, click **Finish**                                                           |
 
 Charge Deck opens, and one card appears for each device it finds after about 10 seconds.
 You can also start it any time from the **Start menu → Charge Deck**.
 
 Where it goes: `C:\Users\<you>\AppData\Local\Programs\Charge Deck` (only for your Windows account,
-which is why no administrator password is asked). The wizard doesn't ask for a folder; advanced users can
-choose one with `/DIR="D:\Apps\ChargeDeck"` (see *Quiet install* below).
+which is why no administrator password is asked). The **Select Destination Location** page lets you
+pick another folder with **Browse…**. With winget, use `winget install AimersLab.ChargeDeck --location "D:\Apps\ChargeDeck"`.
 
 ### Updating
 
-Download the newer `ChargeDeck-Setup-…exe` and run it. It replaces the old version and keeps your
+(With winget: `winget upgrade AimersLab.ChargeDeck`.) Otherwise, download the newer `ChargeDeck-Setup-…exe` and run it. It replaces the old version and keeps your
 shortcuts. If Charge Deck is open, the installer closes it for you and installs over it (Charge Deck
 keeps no settings, so nothing is lost). Uninstalling does the same.
 
 ### Uninstalling
 
-**Settings → Apps → Installed apps → Charge Deck → Uninstall.** This removes the program, its
+**Settings → Apps → Installed apps → Charge Deck → Uninstall** (or `winget uninstall AimersLab.ChargeDeck`). This removes the program, its
 shortcuts and the start-with-Windows entry. Charge Deck keeps no settings or other files, so nothing is
 left behind.
 
@@ -93,7 +125,7 @@ never talks to them.
 
 | Problem                                      | Fix                                                                                                                                                                                                                                      |
 |----------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Windows says "protected your PC"             | Click **More info → Run anyway**. The installer isn't signed yet (see above).                                                                                                                                                            |
+| Windows says "protected your PC"             | Install with `winget` instead (no warning), or click **More info → Run anyway**. The installer isn't signed yet.                                                                                                                                                          |
 | Antivirus blocks or deletes the installer    | New unsigned programs sometimes trigger this. Check the SHA-256 (step 1), then allow the file. Charge Deck never touches other programs, never reads input and never uses the network (see *Is it safe with anti-cheat?* in the README). |
 | The window doesn't open, or is blank         | Update your graphics driver. The app draws with DirectX 12 or Vulkan, which almost every PC from the last decade supports.                                                                                                               |
 | A device shows wrong or missing values       | Close **Armoury Crate / Razer Synapse / Logitech G HUB**, they can compete for the dongle. Then press **Refresh**.                                                                                                                       |
@@ -102,7 +134,7 @@ never talks to them.
 
 ---
 
-## Option B — Build it yourself from the source code
+## Option C — Build it yourself from the source code
 
 For developers, or if you prefer to build the program rather than trust a download.
 
