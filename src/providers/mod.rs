@@ -12,6 +12,7 @@ pub mod ble_battery;
 pub mod bloody;
 pub mod hs6209;
 pub mod vendor_mice;
+pub mod headsets;
 pub mod bluetooth;
 pub mod controllers;
 pub mod logitech;
@@ -59,6 +60,7 @@ fn readers() -> Vec<Box<dyn Provider>> {
         Box::new(bloody::Bloody),
         Box::new(hs6209::Hs6209),
         Box::new(vendor_mice::VendorMice),
+        Box::new(headsets::Headsets),
         Box::new(bluetooth::Bluetooth),
         Box::new(ble_battery::BleBattery::default()),
         Box::new(controllers::Controllers::default()),

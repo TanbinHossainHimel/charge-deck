@@ -64,14 +64,17 @@ Charge Deck works in **three layers**:
 | A4Tech Bloody wireless mice (SG5 Pro, R73 Pro, …)    | Bloody 2.4 GHz dongle `1956:…`   | ⚠️ untested — please report |
 | BY Tech mice `372E:1014/1026`, MCHOSE G7 Max `41E4:1001/1003` | 2.4 GHz dongle          | ⚠️ untested — please report |
 | ATK / MAD G mice `373B:10F0/10F1/1178/100F/1010`     | ATK Holtek dongle                | ⚠️ untested — please report |
+| SteelSeries Arctis 1 / 7 / 7+ / Nova 3P, 5, 7, Nova Pro Wireless | USB dongle / base    | ⚠️ untested — please report |
+| HyperX Cloud III Wireless, Cloud Flight S, Cloud Flight 2 Wireless | USB dongle         | ⚠️ untested — please report |
+| Sony INZONE Buds                                     | USB dongle `054C:0EC2`           | ⚠️ untested — please report |
 
 **Cheap 2.4 GHz mice on the HS6209 chip** (A4Tech FB35C/FB35CS and others, see the table) report a percentage
 through a standard vendor channel. In Bluetooth mode, a mouse shows up only if Windows (or its Bluetooth
 Battery Service) exposes a battery value. If a device shows as "Battery not supported yet", Charge Deck can see it
 but nobody has added its protocol: open an issue with the `charge-deck-probe` output.
 
-**Wanted** (not implemented, we don't guess protocols): SteelSeries, HyperX,
-Corsair, Glorious, Pulsar and others. Want yours? See CONTRIBUTING.md.
+**Wanted** (not implemented, we don't guess protocols): Corsair, Glorious, Pulsar,
+other HyperX and SteelSeries models, and others. Want yours? See CONTRIBUTING.md.
 
 ### Notes and known quirks
 

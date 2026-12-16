@@ -17,7 +17,8 @@ port of the protocol code in these MIT-licensed projects:
 
 - **battery-hub** (MIT, Copyright (c) 2026 Battery Hub contributors) — protocol facts for the
   Bloody provider, the BY Tech/MCHOSE and ATK Holtek mouse provider (`src/providers/vendor_mice.rs`)
-  and the HS6209 provider (`src/providers/hs6209.rs`; those facts were read on
+  the headset provider (`src/providers/headsets.rs`: SteelSeries, HyperX, Sony INZONE; battery-hub
+  credits HeadsetControl and several tray tools for them) and the HS6209 provider (`src/providers/hs6209.rs`; those facts were read on
   real hardware by minghao680/mouse-battery-tray and ksanjeev284/acer-popgo-companion).
   https://github.com/battery-hub/battery-hub — facts only, no code copied.
 
