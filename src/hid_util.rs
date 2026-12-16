@@ -102,6 +102,16 @@ pub fn send_feature(dev: &HidDevice, data: &[u8]) -> bool {
     dev.send_feature_report(data).is_ok()
 }
 
+/// Read one feature report (read-only). `report_id` 0 = unnumbered.
+pub fn get_feature(dev: &HidDevice, report_id: u8, len: usize) -> Option<Vec<u8>> {
+    let mut buf = vec![0u8; len];
+    buf[0] = report_id;
+    let n = dev.get_feature_report(&mut buf).ok()?;
+    buf.truncate(n);
+    trace_rx(&buf);
+    Some(buf)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

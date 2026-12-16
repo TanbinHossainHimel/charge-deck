@@ -62,6 +62,8 @@ Charge Deck works in **three layers**:
 | Razer wireless mice (Viper, DeathAdder, Basilisk, …) | Razer dongle                     | ⚠️ untested — please report |
 | Logitech Lightspeed / Bolt / Unifying devices        | Logitech receiver                | ⚠️ untested — please report |
 | A4Tech Bloody wireless mice (SG5 Pro, R73 Pro, …)    | Bloody 2.4 GHz dongle `1956:…`   | ⚠️ untested — please report |
+| BY Tech mice `372E:1014/1026`, MCHOSE G7 Max `41E4:1001/1003` | 2.4 GHz dongle          | ⚠️ untested — please report |
+| ATK / MAD G mice `373B:10F0/10F1/1178/100F/1010`     | ATK Holtek dongle                | ⚠️ untested — please report |
 
 **Cheap 2.4 GHz mice on the HS6209 chip** (A4Tech FB35C/FB35CS and others, see the table) report a percentage
 through a standard vendor channel. In Bluetooth mode, a mouse shows up only if Windows (or its Bluetooth
