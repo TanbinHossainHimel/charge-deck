@@ -16,11 +16,20 @@ Lowest battery first, so you see what needs charging at a glance.
 
 ## Download and install
 
-1. Download **`ChargeDeck-Setup-<version>.exe`** from the project's **Releases** page.
-2. Double-click it and click **Next** (three times), then **Install** and **Finish**.
+**Easiest: install with winget** (built into Windows 10/11). Open PowerShell or Terminal and run:
 
-That's it: no admin rights, no driver, no service. Windows may show a blue "Windows protected your PC"
-box because the installer isn't code-signed yet: click **More info → Run anyway**.
+```powershell
+winget install AimersLab.ChargeDeck
+```
+
+Update later with `winget upgrade AimersLab.ChargeDeck`, remove with `winget uninstall AimersLab.ChargeDeck`.
+No admin rights, no driver, no service, and no SmartScreen warning.
+
+**Or download the installer:** get **`ChargeDeck-Setup-<version>.exe`** from the
+[Releases page](https://github.com/TanbinHossainHimel/charge-deck/releases), double-click it and click **Next**, **Install**, **Finish**.
+Windows may show a blue "Windows protected your PC" box because the installer isn't code-signed yet:
+click **More info → Run anyway**.
+
 Full guide, uninstalling and troubleshooting: **[INSTALL.md](INSTALL.md)**.
 (Prefer to build it yourself? That's in INSTALL.md too. Maintainers: see [RELEASING.md](RELEASING.md).)
 
@@ -44,11 +53,17 @@ Charge Deck works in **three layers**:
 | ROG Keris II Ace (mouse)                             | ASUS ROG Omni Receiver           | ✅ tested                   |
 | Razer Barracuda X (2022) headset                     | Razer 2.4 GHz dongle `1532:0550` | ✅ tested                   |
 | Bluetooth devices with a Windows battery value       | Bluetooth                        | ✅ tested (one headset)     |
+| Any HID device with a standard battery usage (06:20 / 85:65) | Any (USB, dongle)       | ⚠️ untested — please report |
 | Xbox / PlayStation / other controllers               | Windows                          | ⚠️ untested — please report |
 | Razer Barracuda X (2022)                             | Razer dongle `1532:0552`         | ⚠️ untested — please report |
 | Other ASUS ROG mice (classic receiver / cable)       | ASUS                             | ⚠️ untested — please report |
 | Razer wireless mice (Viper, DeathAdder, Basilisk, …) | Razer dongle                     | ⚠️ untested — please report |
 | Logitech Lightspeed / Bolt / Unifying devices        | Logitech receiver                | ⚠️ untested — please report |
+| A4Tech Bloody wireless mice (SG5 Pro, R73 Pro, …)    | Bloody 2.4 GHz dongle `1956:…`   | ⚠️ untested — please report |
+
+**Not possible today:** A4Tech Fstyler mice such as the FB35C/FB35CS. In Bluetooth mode they work only if
+Windows shows a battery % for them; their 2.4 GHz dongle exposes no battery data (only the LED warns below 25 %).
+Same for most cheap dual-mode mice: if Windows shows no battery, neither can we.
 
 **Wanted** (not implemented, we don't guess protocols): SteelSeries, HyperX,
 Corsair, Glorious, Pulsar and others. Want yours? See CONTRIBUTING.md.
@@ -125,7 +140,7 @@ Charge Deck was designed to stay far away from everything anti-cheat looks for:
 - **User mode only.** No kernel driver, no service, no admin rights.
 - **Never touches other programs.** No reading or writing other processes' memory, no DLL injection, no process scanning, no hooks into games.
 - **No input reading or faking.** No keyboard/mouse hooks, no raw input, no `SendInput`, no macros. It never sees your keypresses or mouse movement.
-- **Never opens input collections.** It refuses HID usage page `0x01` (keyboard/mouse/gamepad). It only opens vendor collections (`0xFF00+`) and battery/power collections.
+- **Never reads input collections.** Brand providers refuse HID usage page `0x01` (keyboard/mouse/gamepad) and only open vendor and battery/power collections. The one vendor-neutral fallback may open any collection with **zero access rights** (it cannot receive input reports, so keypresses and mouse movement stay unreadable) and only to ask for a standard battery report that the device's own descriptor declares.
 - **Read-only.** It only asks "what's your battery?". It never changes DPI, lighting, key mapping or firmware.
 - **Gentle.** One quick check every 5 minutes; it opens a device, asks, and closes it.
 - **No overlay.** "Always on top" is a plain window flag. Nothing is drawn inside games.
@@ -142,7 +157,8 @@ the claims above — the rules are enforced in `src/hid_util.rs` and listed in `
 **Status:** release installers are **not code-signed**, so Windows SmartScreen shows "Unknown publisher"
 when you run an installer downloaded in a browser (see [INSTALL.md](INSTALL.md) for what to click).
 Every release lists a SHA-256 checksum so you can check that your download is intact.
-Publishing on winget is described in [SIGNING.md](SIGNING.md).
+Installing with `winget install AimersLab.ChargeDeck` avoids that warning, and winget checks the
+installer's SHA-256 for you. Signing plans are in [SIGNING.md](SIGNING.md).
 
 - **Where releases come from:** only the automated build in this repository
   (`.github/workflows/release.yml`), built from the checked-in source on GitHub's own servers.

@@ -27,6 +27,10 @@ default-features = false
 # Only what we use. Add features here as providers need them.
 features = [
     "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_Devices_HumanInterfaceDevice",
+    "Win32_System_IO",
     "Win32_System_SystemInformation",
     "Win32_Devices_DeviceAndDriverInstallation",
     "Win32_Devices_Properties",
@@ -36,6 +40,10 @@ features = [
     "System_Power",
     "Devices_Power",
     "Foundation_Collections",
+    "Devices_Bluetooth",
+    "Devices_Bluetooth_GenericAttributeProfile",
+    "Devices_Enumeration",
+    "Storage_Streams",
 ]
 
 # NOTE: we do NOT use panic = "abort". Each provider runs inside catch_unwind,

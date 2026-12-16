@@ -48,6 +48,9 @@ pub enum Status {
     Asleep,
     /// Not measured yet.
     Checking,
+    /// We can see the device (shown with this "VID:PID") but cannot read its
+    /// battery yet: no provider supports it.
+    Unsupported(String),
 }
 
 /// What a provider returns for each device it finds.
@@ -123,6 +126,7 @@ impl Deck {
             let level = match (&c.device.status, c.present) {
                 (_, false) => (2u8, 0u8),
                 (Status::Ok(r), true) => (0, r.percent),
+                (Status::Unsupported(_), true) => (1, 1),
                 (_, true) => (1, 0),
             };
             (level, c.device.name.clone())

@@ -196,6 +196,12 @@ fn view(card: &Card) -> CardView {
             v.status = "Asleep / off".into();
             v.sub = card.last_known.as_ref().map(|r| format!("last {}{}%", if r.estimated { "~" } else { "" }, r.percent));
         }
+        Status::Unsupported(ids) => {
+            v.opacity = 0.6;
+            v.grey = true;
+            v.sub = Some(ids.clone());
+            v.status = "Battery not supported yet".into();
+        }
         Status::Checking => {
             v.number = "··".into();
             v.color = Color32::from_rgb(0x5B, 0x62, 0x70);
@@ -259,8 +265,12 @@ impl ChargeDeck {
                 tracked(ui, "WIRELESS GEAR", display(12.0), RED_SOFT, 3.0);
                 tracked(ui, "DEVICES", display(32.0), TEXT, 1.0);
                 let need = cards.iter().filter(|c| c.present && matches!(&c.device.status, Status::Ok(r) if r.percent < 20)).count();
-                let present = cards.iter().filter(|c| c.present).count();
-                let summary = format!("{present} devices · {}", if need > 0 { format!("{need} needs charging") } else { "all good".into() });
+                let present = cards.iter().filter(|c| c.present && !matches!(c.device.status, Status::Unsupported(_))).count();
+                let unsupported = cards.iter().filter(|c| c.present && matches!(c.device.status, Status::Unsupported(_))).count();
+                let mut summary = format!("{present} devices · {}", if need > 0 { format!("{need} needs charging") } else { "all good".into() });
+                if unsupported > 0 {
+                    summary.push_str(&format!(" · {unsupported} not supported yet"));
+                }
                 ui.label(RichText::new(summary).size(13.0).color(MUTED));
             });
             ui.with_layout(Layout::right_to_left(Align::BOTTOM), |ui| {
@@ -388,7 +398,7 @@ impl ChargeDeck {
                     ui.add_space(10.0);
                     ui.horizontal_wrapped(|ui| {
                         ui.spacing_mut().item_spacing = vec2(6.0, 6.0);
-                        for name in ["BLUETOOTH", "GAME CONTROLLERS", "ASUS ROG", "RAZER", "LOGITECH"] {
+                        for name in ["BLUETOOTH", "GAME CONTROLLERS", "ASUS ROG", "RAZER", "LOGITECH", "BLOODY"] {
                             chip(ui, name, TEXT_SOFT);
                         }
                     });

@@ -95,6 +95,13 @@ pub fn write_report(dev: &HidDevice, data: &[u8]) -> bool {
     dev.write(data).is_ok()
 }
 
+/// Send one feature report. READ-ONLY: callers only pass battery/status queries.
+pub fn send_feature(dev: &HidDevice, data: &[u8]) -> bool {
+    trace_tx(data);
+    // READ-ONLY: this only sends a battery/status query chosen by the provider.
+    dev.send_feature_report(data).is_ok()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

@@ -26,15 +26,16 @@ Pull requests that break any of these are **rejected**.
 1. **User-mode only.** No kernel drivers, no services, no installers. Never require admin rights.
 2. **Never touch other processes.** No `OpenProcess`, no reading/writing other programs' memory, no DLL injection, no process scanning, no hooks into games.
 3. **No input reading or faking.** No `SetWindowsHookEx`, no raw input, no `SendInput`, no macros. Never read keypresses or mouse movement (for controllers: battery APIs only, never button/stick state).
-4. **Never open input collections.** Never open HID usage page `0x01` (keyboard, mouse, joystick, gamepad). Only vendor collections (`0xFF00` and up) and battery/power pages (`0x06`, `0x84`, `0x85`). Always open through `hid_util::open_if_allowed`.
+4. **Never open input collections.** Never open HID usage page `0x01` (keyboard, mouse, joystick, gamepad). Only vendor collections (`0xFF00` and up) and battery/power pages (`0x06`, `0x84`, `0x85`). Always open through `hid_util::open_if_allowed`. **One exception, only in `generic_hid.rs`:** a collection may be opened with ZERO access rights (no read, no write, so input reports can never be received) to ask for one standard HID battery feature report (usage `0x06:0x20` or `0x85:0x65`), and only after its own descriptor declares that usage.
 5. **Read-only commands only.** Only battery/status queries. Never change DPI, polling rate, lighting, key mapping, macros, firmware or any setting. **Put a comment above every `write()` / feature-report send saying it is read-only.**
 6. **Never guess.** Only send vendor commands to devices your provider explicitly knows (VID + PID/usage page). Never "try commands" on unknown devices.
 7. **No game overlay.** No DirectX/Vulkan/OpenGL hooking, no drawing inside games.
 8. **Gentle polling.** Open the device, ask, close it. Don't hold devices open between checks. Short timeouts (a few seconds at most per provider).
 9. **No network access.** No telemetry, no update checks.
-10. **No packing or obfuscation.** No UPX, no encrypted strings. Plain readable code.
-11. **No suspicious names** in code, files or the exe (nothing like "inject", "hook", "bypass", "cheat").
-12. **Honesty in the README.** Don't claim anti-cheat safety beyond what the README says.
+10. **Wireless gear only.** A wired-only device (no battery) must never get a card, for any brand. Match receivers/dongles and known wireless models (vendor + product id), never "every device of this vendor". If a plain USB-cable device answers a battery query, treat it as a bug and drop it.
+11. **No packing or obfuscation.** No UPX, no encrypted strings. Plain readable code.
+12. **No suspicious names** in code, files or the exe (nothing like "inject", "hook", "bypass", "cheat").
+13. **Honesty in the README.** Don't claim anti-cheat safety beyond what the README says.
 13. **One provider failing must never stop the others.** Never panic; return an empty list instead. (The runner also catches panics, but don't rely on it.)
 
 ## The installer follows the same rules

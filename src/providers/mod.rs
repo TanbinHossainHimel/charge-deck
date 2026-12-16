@@ -8,12 +8,16 @@ use hidapi::HidApi;
 use std::panic::{catch_unwind, AssertUnwindSafe};
 
 pub mod asus;
+pub mod ble_battery;
+pub mod bloody;
 pub mod bluetooth;
 pub mod controllers;
 pub mod logitech;
 pub mod razer_barracuda;
 // Example for contributors. Compiled (so it stays correct) but NOT registered.
 pub mod template;
+pub mod unsupported;
+pub mod generic_hid;
 pub mod razer_mouse;
 
 /// One source of battery information (a brand, or "Bluetooth", ...).
@@ -33,14 +37,26 @@ pub trait Provider {
     }
 }
 
-/// All providers, in the order they run. Add your provider here.
+/// All providers, in the order they run. Add your provider here (in `readers()`).
+/// The "not supported yet" fallback always runs last and asks the others what they claim.
 pub fn registry() -> Vec<Box<dyn Provider>> {
+    let found: generic_hid::FoundIds = Default::default();
+    let mut all = readers();
+    all.push(Box::new(generic_hid::GenericHid::new(readers(), found.clone())));
+    all.push(Box::new(unsupported::Unsupported::new(readers(), found)));
+    all
+}
+
+/// Providers that really read a battery.
+fn readers() -> Vec<Box<dyn Provider>> {
     vec![
         Box::new(asus::Asus),
         Box::new(razer_barracuda::RazerBarracuda::default()),
         Box::new(razer_mouse::RazerMouse),
         Box::new(logitech::Logitech),
+        Box::new(bloody::Bloody),
         Box::new(bluetooth::Bluetooth),
+        Box::new(ble_battery::BleBattery::default()),
         Box::new(controllers::Controllers::default()),
     ]
 }
