@@ -137,4 +137,4 @@ jobs:
           $url = "https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/ChargeDeck-Setup-$version.exe"
           # wingetcreate is Microsoft's official tool for this.
           Invoke-WebRequest https://aka.ms/wingetcreate/latest -OutFile wingetcreate.exe
-          ./wingetcreate.exe update AimersLab.ChargeDeck --version $version --urls $url --submit --token $env:WINGET_TOKEN
+          ./wingetcreate.exe update AimersLab.ChargeDeck --version $version --urls "$url|x64" --submit --token $env:WINGET_TOKEN
