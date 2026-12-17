@@ -11,7 +11,7 @@ pub fn now_hhmm() -> String {
 /// 13:05 -> "1:05 PM", 0:07 -> "12:07 AM"
 fn format_12h(hour: u16, minute: u16) -> String {
     let suffix = if hour >= 12 { "PM" } else { "AM" };
-    let h12 = if hour % 12 == 0 { 12 } else { hour % 12 };
+    let h12 = if hour.is_multiple_of(12) { 12 } else { hour % 12 };
     format!("{h12}:{minute:02} {suffix}")
 }
 

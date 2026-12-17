@@ -137,7 +137,7 @@ fn kind_of(e: &Entry, product: &str) -> DeviceKind {
     } else if p.contains("mouse") {
         DeviceKind::Mouse
     } else {
-        e.kind.clone()
+        e.kind
     }
 }
 

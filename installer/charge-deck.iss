@@ -6,7 +6,7 @@
 ; shortcuts and an uninstaller entry for the CURRENT USER only.
 
 #ifndef AppVersion
-  #define AppVersion "0.1.0"
+  #define AppVersion "0.2.0"
 #endif
 #define AppName "Charge Deck"
 #define AppExe  "charge-deck.exe"

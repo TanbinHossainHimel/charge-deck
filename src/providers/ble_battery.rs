@@ -8,6 +8,7 @@
 //!     is closed again;
 //!   * devices that the Windows-property Bluetooth provider already shows are
 //!     skipped, so nothing appears twice.
+//!
 //! Read-only: no writes, no notifications, nothing else is touched.
 
 use super::Provider;
